@@ -655,13 +655,11 @@ cat summary_after.txt</code></pre></div>
       <h4 data-i18n="lecture02.ho3.optional.title">Optional</h4>
       <p><span class="badge" data-i18n="lecture02.optional.badge">OPTIONAL | Extra Challenge</span> Not covered in class. Try it if you finish early.</p>
       <p data-i18n="lecture02.ho3.optional.minutes">Output as meeting minutes. Specify the format: Decisions / Action items / Due dates. Notice that without speaker information the "person responsible" field may be blank, unknown, or guessed.</p>
-      <p data-i18n="lecture02.ho3.optional.long">Handle audio over 30 minutes by splitting it into 29-second chunks. Download the scripts below, set up a Python virtual environment, install requests and pydub, and use splitmp3.py. A combined splitmp3+summary.py script can produce transcript_full.txt and transcript_summary.md at once.</p>
-      <p>
-        <a class="btn btn-secondary" href="assets/downloads/splitmp3.py" download>Download splitmp3.py</a>
-        <a class="btn btn-secondary" href="assets/downloads/splitmp3+summary.py" download>Download splitmp3+summary.py</a>
-      </p>
+      <p data-i18n="lecture02.ho3.optional.long">Handle audio over 30 minutes by splitting it into 29-second chunks. Download the scripts with curl, set up a Python virtual environment, install requests and pydub, and use splitmp3.py. A combined splitmp3+summary.py script can produce transcript_full.txt and transcript_summary.md at once.</p>
       <p class="note" data-i18n="lecture02.ho3.optional.env_note">Note: Some of these commands may already be set up in your environment. Use this as a reference, and run only the steps that are not yet done.</p>
       <div class="code-block"><button class="copy-btn" data-i18n="common.copy">Copy</button><pre><code class="language-bash">cd ~/02_AI_ASR
+curl -O https://vtmacs.github.io/ameicc2026/assets/downloads/splitmp3.py
+curl -O https://vtmacs.github.io/ameicc2026/assets/downloads/splitmp3+summary.py
 python3 -m venv sakura02_audio_venv
 source sakura02_audio_venv/bin/activate
 pip install --upgrade pip
