@@ -37,14 +37,14 @@ def split_audio(input_path: Path, outdir: Path, chunk_sec: int) -> list[Path]:
     return parts
 
 
-def transcribe_file(file_path: Path, token: str, retry: int = 3, backoff: float = 2.0) -> dict:
+def transcribe_file(file_path: Path, token: str, language: str, retry: int = 3, backoff: float = 2.0) -> dict:
     """POST one file to the API and return the JSON response. Retries on 429/5xx."""
     headers = {
         "Authorization": f"Bearer {token}",
         "Accept": "application/json",
         # Content-Type is set automatically by requests (includes multipart boundary)
     }
-    data = {"model": MODEL}
+    data = {"model": MODEL, "language": language}
 
     for attempt in range(1, retry + 1):
         # Re-open each time for a clean upload
@@ -81,6 +81,8 @@ def main():
                     help="API token (set AI_ENGINE_TOKEN environment variable or specify here)")
     ap.add_argument("--sleep", type=float, default=0.0,
                     help="Seconds to sleep between requests (optional, for rate-limit handling)")
+    ap.add_argument("--language", "-l", default="en",
+                    help="Language code for transcription (default: en)")
     args = ap.parse_args()
 
     if not args.token:
@@ -113,7 +115,7 @@ def main():
         print(f"[POST] {path.name} ({window})  [{idx+1}/{total_chunks}]")
 
         try:
-            js = transcribe_file(path, args.token)
+            js = transcribe_file(path, args.token, args.language)
             text = js.get("text", "")
             results.append({
                 "index": idx,
