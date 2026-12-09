@@ -29,7 +29,7 @@
     <p class="label" data-i18n="lecture02.hero.label">Intermediate Course Module 2</p>
     <h1 data-i18n="lecture02.hero.title">SAKURA AI Engine Module 2</h1>
     <p class="lead" data-i18n="lecture02.hero.lead">Speech Transcription</p>
-    <p data-i18n="lecture02.hero.desc">In 90 minutes you will transcribe audio with the SAKURA AI Engine API, compare English and Thai accuracy, and see how transcription errors affect summarization.</p>
+    <p data-i18n="lecture02.hero.desc">In 90 minutes you will transcribe audio with the SAKURA AI Engine API, check transcription accuracy against a script, summarize the text, and optionally compare English and Thai accuracy.</p>
     <span class="badge" data-i18n="lecture02.hero.duration">90 minutes</span>
   </div>
 </section>
@@ -69,16 +69,16 @@
           <td data-i18n="lecture02.schedule.r3">Overview 2: Passing audio to the API</td>
         </tr>
         <tr>
-          <td>33 - 55</td>
-          <td data-i18n="lecture02.schedule.r4">Hands-On 2: English vs Thai accuracy</td>
+          <td>33 - 41</td>
+          <td data-i18n="lecture02.schedule.r4">Overview 3: Transcription accuracy</td>
         </tr>
         <tr>
-          <td>55 - 63</td>
-          <td data-i18n="lecture02.schedule.r5">Overview 3: Transcription accuracy and beyond</td>
+          <td>41 - 63</td>
+          <td data-i18n="lecture02.schedule.r5">Hands-On 2: Check the transcription and summarize</td>
         </tr>
         <tr>
           <td>63 - 85</td>
-          <td data-i18n="lecture02.schedule.r6">Hands-On 3: Check and summarize</td>
+          <td data-i18n="lecture02.schedule.r6">Hands-On 3 (Optional): English vs Thai accuracy, try your own audio</td>
         </tr>
         <tr>
           <td>85 - 90</td>
@@ -321,134 +321,7 @@ curl -O https://vtmacs.github.io/ameicc2026/assets/downloads/sample_long_en_fast
     </div>
   </div>
 </section>
-<section class="section section-alt" id="ho2">
-  <div class="container">
-    <h2 data-i18n="lecture02.ho2.title">Hands-On 2: Compare English and Thai Accuracy</h2>
-    <p data-i18n="lecture02.ho2.goal">Compare the English transcription from Hands-On 1 with the Thai transcription, count errors against the script, and record the differences.</p>
 
-    <h3 data-i18n="lecture02.ho2.req.title">Required</h3>
-    <ul>
-      <li data-i18n="lecture02.ho2.req.l1">Use the English transcription result from Hands-On 1</li>
-      <li data-i18n="lecture02.ho2.req.l2">Transcribe the Thai sample audio</li>
-      <li data-i18n="lecture02.ho2.req.l3">Count the transcription errors by comparing each result with the script</li>
-      <li data-i18n="lecture02.ho2.req.l4">Record the differences on the worksheet</li>
-    </ul>
-
-    <h3 data-i18n="lecture02.ho2.steps.title">Steps</h3>
-    <ol class="steps">
-      <li>
-        <strong data-i18n="lecture02.ho2.s1.title">STEP 1: Use the English transcription from Hands-On 1 STEP 3</strong>
-        <p data-i18n="lecture02.ho2.s1.desc">You already transcribed the English sample audio in Hands-On 1 STEP 3. Use that result for the comparison.</p>
-      </li>
-      <li>
-        <strong data-i18n="lecture02.ho2.s2.title">STEP 2: Transcribe Thai audio</strong>
-        <p data-i18n="lecture02.ho2.s2.desc">Download sample_short_th.wav and run the API with language=th.</p>
-        <p><a class="btn" href="assets/downloads/sample_short_th.wav" download data-i18n="lecture02.ho2.s2.download">Download sample_short_th.wav</a></p>
-        <div class="code-block"><button class="copy-btn" data-i18n="common.copy">Copy</button><pre><code class="language-bash">curl -O https://vtmacs.github.io/ameicc2026/assets/downloads/sample_short_th.wav
-</code></pre></div>
-        <div class="code-block"><button class="copy-btn" data-i18n="common.copy">Copy</button><pre><code class="language-bash">curl --request POST \
-  --url https://api.ai.sakura.ad.jp/v1/audio/transcriptions \
-  --header "Authorization: Bearer ${AI_ENGINE_TOKEN}" \
-  --header 'Content-Type: multipart/form-data' \
-  --form 'file=@sample_short_th.wav' \
-  --form 'model=whisper-large-v3-turbo' \
-  --form 'language=th'</code></pre></div>
-      </li>
-      <li>
-        <strong data-i18n="lecture02.ho2.s3.title">STEP 3: Count the transcription errors</strong>
-        <p data-i18n="lecture02.ho2.s3.desc">The English and Thai recordings contain the same content. Use the following text as the reference.</p>
-        <div class="callout">
-          <h4 data-i18n="lecture02.ho2.s3.script.title">Original script (English)</h4>
-          <p><code>Japan holds nearly 7,000 islands (the biggest being Honshu), making Japan the 7th largest island in the world!</code></p>
-          <h4 data-i18n="lecture02.ho2.s3.script.thai">Original script (Thai)</h4>
-          <p><code>ญี่ปุ่นมีเกาะเกือบ 7,000 เกาะ (ฮอนชูคือเกาะที่ใหญ่ที่สุด) ส่งผลให้ญี่ปุ่นเป็นเกาะที่ใหญ่ที่สุดอันดับ 7 ของโลก!</code></p>
-          <h4 data-i18n="lecture02.ho2.s3.verification.title">Verification Points</h4>
-          <ul>
-            <li data-i18n="lecture02.ho2.s3.verification.l1">Numbers (7,000, 7)</li>
-            <li data-i18n="lecture02.ho2.s3.verification.l2">Proper Nouns (Honshu / ฮอนชู)</li>
-          </ul>
-        </div>
-      </li>
-      <li>
-        <strong data-i18n="lecture02.ho2.s4.title">STEP 4: Record on the worksheet</strong>
-        <p data-i18n="lecture02.ho2.s4.desc">Copy the two transcription results and your error counts into the fields below.</p>
-        <div class="worksheet">
-          <label>
-            <span data-i18n="lecture02.ho2.ws.en">English transcription result</span>
-            <textarea data-worksheet="ho2-en" rows="3"></textarea>
-          </label>
-          <label>
-            <span data-i18n="lecture02.ho2.ws.th">Thai transcription result</span>
-            <textarea data-worksheet="ho2-th" rows="3"></textarea>
-          </label>
-          <label>
-            <span data-i18n="lecture02.ho2.ws.en_errors">English errors</span>
-            <textarea data-worksheet="ho2-en-errors" rows="2"></textarea>
-          </label>
-          <label>
-            <span data-i18n="lecture02.ho2.ws.th_errors">Thai errors</span>
-            <textarea data-worksheet="ho2-th-errors" rows="2"></textarea>
-          </label>
-          <label>
-            <span data-i18n="lecture02.ho2.ws.reflection">Which language was more accurate? Why?</span>
-            <textarea data-worksheet="ho2-reflection" rows="2"></textarea>
-          </label>
-        </div>
-      </li>
-    </ol>
-
-    <div class="callout">
-      <h4 data-i18n="lecture02.ho2.optional.title">Optional: Record your own voice</h4>
-      <p><span class="badge" data-i18n="lecture02.optional.badge">OPTIONAL | Extra Challenge</span> Not covered in class. Try it if you finish early.</p>
-      <p data-i18n="lecture02.ho2.optional.desc">Use the recording app on your smartphone to capture your own voice.</p>
-      <p data-i18n="lecture02.ho2.optional.url">Recording app URL: <a href="https://ai-handson.f5.si/" target="_blank" rel="noopener">https://ai-handson.f5.si/</a></p>
-      <p data-i18n="lecture02.ho2.optional.auth">Basic authentication ID: <code>ai-engine</code> / Password: <code>handson-sakura-ai-2026!</code></p>
-      <ol>
-        <li data-i18n="lecture02.ho2.optional.l1">Open the recording app page on your phone</li>
-        <li data-i18n="lecture02.ho2.optional.l2">Enter the Basic authentication ID <code>ai-engine</code> and password <code>handson-sakura-ai-2026!</code></li>
-        <li data-i18n="lecture02.ho2.optional.l3">Allow microphone access</li>
-        <li data-i18n="lecture02.ho2.optional.l4">Record 1-2 minutes</li>
-        <li data-i18n="lecture02.ho2.optional.l5">Upload the audio</li>
-        <li data-i18n="lecture02.ho2.optional.l6">Copy the shortcode that is 6 characters</li>
-      </ol>
-
-      <div class="prompt-box">
-        <div class="edit-box">
-          <label for="voice-code" data-i18n="lecture02.ho2.optional.code_label">Upload URL ending (6 characters):</label>
-          <input type="text" id="voice-code" class="edit-input" data-target="voice-code" value="xxxxxx" maxlength="6">
-        </div>
-      </div>
-
-      <p data-i18n="lecture02.ho2.optional.download">Download the recording with curl:</p>
-      <div class="code-block"><button class="copy-btn" data-i18n="common.copy">Copy</button><pre><code class="language-bash">curl -L -o my_voice_en.mp3 https://ai-handson.f5.si/s/<span class="editable-content" data-target="voice-code">xxxxxx</span>
-ls -l</code></pre></div>
-      <p data-i18n="lecture02.ho2.optional.transcribe">Then transcribe it with the same API command, using file=@my_voice_en.mp3.</p>
-      <p data-i18n="lecture02.ho2.optional.people">Try recording with 2-3 people and notice that all speech is returned as one text with no speaker labels. You can also change conditions such as distance, location, or language mix.</p>
-    </div>
-
-    <h3 data-i18n="lecture02.ho2.check.title">Progress Check</h3>
-    <ul>
-      <li data-i18n="lecture02.ho2.check.l1">Used the English transcription result from Hands-On 1</li>
-      <li data-i18n="lecture02.ho2.check.l2">Transcribed the Thai sample audio</li>
-      <li data-i18n="lecture02.ho2.check.l3">Counted errors against the script</li>
-      <li data-i18n="lecture02.ho2.check.l4">Filled in the worksheet</li>
-    </ul>
-  </div>
-</section>
-<section class="section" id="language-accuracy">
-  <div class="container">
-    <h2 data-i18n="lecture02.lang.title">Why does accuracy vary depending on the language?</h2>
-    <p data-i18n="lecture02.lang.desc">In general, the ease of recognition varies by language. The main reasons are as follows:</p>
-    <ul>
-      <li data-i18n="lecture02.lang.l1"><strong>Volume of training data:</strong> English has overwhelmingly large amounts of data; more training data tends to improve accuracy.</li>
-      <li data-i18n="lecture02.lang.l2"><strong>Word Boundaries:</strong> Thai does not insert spaces between words, making it harder to determine boundaries.</li>
-      <li data-i18n="lecture02.lang.l3"><strong>Proper Nouns and Place Names:</strong> Local names are especially easy to mishear because they rarely appear in the training data.</li>
-      <li data-i18n="lecture02.lang.l4"><strong>Sound characteristics:</strong> Differences in tone and vowels make similar sounds difficult to distinguish.</li>
-    </ul>
-    <h3 data-i18n="lecture02.lang.practical.title">What matters in practice</h3>
-    <p data-i18n="lecture02.lang.practical.desc">When people talk about "high AI accuracy," they often refer to the language the model excels at. Be sure to check the accuracy using the language you actually plan to use.</p>
-  </div>
-</section>
 <section class="section" id="overview3">
   <div class="container">
     <h2 data-i18n="lecture02.ov3.title">Overview 3: Transcription Accuracy and Beyond</h2>
@@ -477,28 +350,29 @@ ls -l</code></pre></div>
     <p data-i18n="lecture02.ov3.speaker.try">See for yourself in the Optional step: if you ask for a "person responsible" from text without speaker information, the model may leave it blank, return "Unknown", or guess.</p>
   </div>
 </section>
-<section class="section section-alt" id="ho3">
-  <div class="container">
-    <h2 data-i18n="lecture02.ho3.title">Hands-On 3: Check Transcription and Summarize</h2>
-    <p data-i18n="lecture02.ho3.goal">Compare the long English transcription with the script, correct errors, summarize with Python, and compare before and after correction.</p>
 
-    <!-- HO3-START -->
-    <h3 data-i18n="lecture02.ho3.req.title">Required</h3>
+<section class="section section-alt" id="ho2">
+  <div class="container">
+    <h2 data-i18n="lecture02.ho2.title">Hands-On 2: Check the Transcription and Summarize</h2>
+    <p data-i18n="lecture02.ho2.goal">Compare the long English transcription with the script, correct errors, summarize with Python, and compare before and after correction.</p>
+
+    <!-- HO2-START -->
+    <h3 data-i18n="lecture02.ho2.req.title">Required</h3>
     <ul>
-      <li data-i18n="lecture02.ho3.req.l1">Download and transcribe the meeting audio</li>
-      <li data-i18n="lecture02.ho3.req.l2">Save the correct text</li>
-      <li data-i18n="lecture02.ho3.req.l3">Compare it with your transcription</li>
-      <li data-i18n="lecture02.ho3.req.l4">Write the mistakes that change the meaning on the worksheet</li>
-      <li data-i18n="lecture02.ho3.req.l5">Summarize both texts using generative AI</li>
-      <li data-i18n="lecture02.ho3.req.l6">Compare the two summaries</li>
+      <li data-i18n="lecture02.ho2.req.l1">Download and transcribe the meeting audio</li>
+      <li data-i18n="lecture02.ho2.req.l2">Save the correct text</li>
+      <li data-i18n="lecture02.ho2.req.l3">Compare it with your transcription</li>
+      <li data-i18n="lecture02.ho2.req.l4">Write the mistakes that change the meaning on the worksheet</li>
+      <li data-i18n="lecture02.ho2.req.l5">Summarize both texts using generative AI</li>
+      <li data-i18n="lecture02.ho2.req.l6">Compare the two summaries</li>
     </ul>
 
-    <h3 data-i18n="lecture02.ho3.steps.title">Steps</h3>
+    <h3 data-i18n="lecture02.ho2.steps.title">Steps</h3>
     <ol class="steps">
       <li>
-        <strong data-i18n="lecture02.ho3.s0.title">STEP 0: Download and transcribe the meeting audio</strong>
-        <p data-i18n="lecture02.ho3.s0.desc">This audio is a recording of a team meeting. It is played fast on purpose, so mistakes are expected. Download it and transcribe the audio, saving the text to a file.</p>
-        <p><a class="btn" href="assets/downloads/sample_meeting_en.wav" download data-i18n="lecture02.ho3.s0.download">Download sample_meeting_en.wav</a></p>
+        <strong data-i18n="lecture02.ho2.s0.title">STEP 0: Download and transcribe the meeting audio</strong>
+        <p data-i18n="lecture02.ho2.s0.desc">This audio is a recording of a team meeting. It is played fast on purpose, so mistakes are expected. Download it and transcribe the audio, saving the text to a file.</p>
+        <p><a class="btn" href="assets/downloads/sample_meeting_en.wav" download data-i18n="lecture02.ho2.s0.download">Download sample_meeting_en.wav</a></p>
         <div class="code-block"><button class="copy-btn" data-i18n="common.copy">Copy</button><pre><code class="language-bash">cd ~/02_AI_ASR
 curl -O https://s3.isk01.sakurastorage.jp/1121-thai-handson/sample_meeting_en.wav
 ls -l</code></pre></div>
@@ -509,12 +383,12 @@ ls -l</code></pre></div>
   | python3 -c "import sys,json; print(json.load(sys.stdin)['text'])" \
   > sample_meeting_en_raw.txt
 cat sample_meeting_en_raw.txt</code></pre></div>
-        <p data-i18n="lecture02.ho3.s0.check">Check that text appears on your screen. The file size should be about 2,350,490 bytes. If it is much smaller, the download failed. If you get an authorization error, check your token with echo.</p>
-        <p class="note" data-i18n="lecture02.ho3.s0.backslash">The ¥ mark on this slide is a backslash (\). Type \ in your terminal.</p>
+        <p data-i18n="lecture02.ho2.s0.check">Check that text appears on your screen. The file size should be about 2,350,490 bytes. If it is much smaller, the download failed. If you get an authorization error, check your token with echo.</p>
+        <p class="note" data-i18n="lecture02.ho2.s0.backslash">The ¥ mark on this slide is a backslash (\). Type \ in your terminal.</p>
       </li>
       <li>
-        <strong data-i18n="lecture02.ho3.s1.title">STEP 1: Save the correct text</strong>
-        <p data-i18n="lecture02.ho3.s1.desc">Save the correct text to a file. You will use it in the next steps. The speaker labels (A: and B:) have been removed.</p>
+        <strong data-i18n="lecture02.ho2.s1.title">STEP 1: Save the correct text</strong>
+        <p data-i18n="lecture02.ho2.s1.desc">Save the correct text to a file. You will use it in the next steps. The speaker labels (A: and B:) have been removed.</p>
         <div class="code-block"><button class="copy-btn" data-i18n="common.copy">Copy</button><pre><code class="language-bash">cd ~/02_AI_ASR
 cat > sample_meeting_en_correct.txt << 'EOF'
 OK, let's start. Um, today we're talking about the summer movie rankings. Right. So, globally, Spider-Man was number one at the box office. Yeah. But in Japan, the number one movie was Chiikawa. Chiikawa? Sorry, what is that? It's a popular Japanese manga and anime. The characters are small and cute. They look simple and friendly, but their world can be difficult, and sometimes a bit scary. Interesting. Can we use it as an example in the presentation? The team said yes. But we can't assume that everyone outside Japan knows it. Good point. How many people joined the survey? 13. 30? No, 13. And the average ticket price was 1,500 yen. OK. And for the survey, I think we can accept most of the results, Yes. Now, the presentation. We can include both movies, but it can't be longer than 15 minutes. except the data from one group. 15. 50 minutes is too long. 15. Uh, I thought 50. Got it. When is the next review meeting? Friday, at 3:30 in the afternoon. Mint, can you send the slides before that? Sure. I'll send them on Thursday. Great. Thank you.
@@ -522,8 +396,8 @@ EOF
 cat sample_meeting_en_correct.txt</code></pre></div>
       </li>
       <li>
-        <strong data-i18n="lecture02.ho3.s2.title">STEP 2: Compare with the correct text</strong>
-        <p data-i18n="lecture02.ho3.s2.desc">Create compare.py and run it with the correct text first, then your transcription result. Red [ ] is the correct text, green { } is your result. Red only means missing from your result. Capital letters and punctuation are ignored.</p>
+        <strong data-i18n="lecture02.ho2.s2.title">STEP 2: Compare with the correct text</strong>
+        <p data-i18n="lecture02.ho2.s2.desc">Create compare.py and run it with the correct text first, then your transcription result. Red [ ] is the correct text, green { } is your result. Red only means missing from your result. Capital letters and punctuation are ignored.</p>
         <div class="code-block"><button class="copy-btn" data-i18n="common.copy">Copy</button><pre><code class="language-bash">cd ~/02_AI_ASR
 cat > compare.py << 'EOF'
 import re, sys, difflib, textwrap
@@ -548,71 +422,71 @@ for tag, a1, a2, b1, b2 in difflib.SequenceMatcher(None, correct, result).get_op
 print(textwrap.fill(' '.join(out), 100))
 EOF
 python3 compare.py sample_meeting_en_correct.txt sample_meeting_en_raw.txt</code></pre></div>
-        <p data-i18n="lecture02.ho3.s2.note">Your result may look slightly different; that is OK. Focus on names, numbers and dates, and words that change the meaning. Small differences like "um" or "we are" do not count. Numbers written as words (fifteen) are the same number, but look closely: 50 may become fifteen.</p>
+        <p data-i18n="lecture02.ho2.s2.note">Your result may look slightly different; that is OK. Focus on names, numbers and dates, and words that change the meaning. Small differences like "um" or "we are" do not count. Numbers written as words (fifteen) are the same number, but look closely: 50 may become fifteen.</p>
       </li>
       <li>
-        <strong data-i18n="lecture02.ho3.s3.title">STEP 3: Write misrecognitions on the worksheet</strong>
-        <p data-i18n="lecture02.ho3.s3.desc">Use the differences from STEP 2. The four examples below change the meaning. Check whether your result has them too, then find two or more other mistakes by yourself. Small differences do not count.</p>
+        <strong data-i18n="lecture02.ho2.s3.title">STEP 3: Write misrecognitions on the worksheet</strong>
+        <p data-i18n="lecture02.ho2.s3.desc">Use the differences from STEP 2. The four examples below change the meaning. Check whether your result has them too, then find two or more other mistakes by yourself. Small differences do not count.</p>
         <table class="info-table">
           <thead>
             <tr>
-              <th data-i18n="lecture02.ho3.table.script">Script (correct)</th>
-              <th data-i18n="lecture02.ho3.table.result">Transcription result</th>
-              <th data-i18n="lecture02.ho3.table.type">Type</th>
-              <th data-i18n="lecture02.ho3.table.why">Why it matters</th>
+              <th data-i18n="lecture02.ho2.table.script">Script (correct)</th>
+              <th data-i18n="lecture02.ho2.table.result">Transcription result</th>
+              <th data-i18n="lecture02.ho2.table.type">Type</th>
+              <th data-i18n="lecture02.ho2.table.why">Why it matters</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><code>OK, let's start. ... Chiikawa? Sorry, what is that?</code></td>
-              <td data-i18n="lecture02.ho3.table.ex1.result">(missing)</td>
-              <td data-i18n="lecture02.ho3.table.ex1.type">Missing words</td>
-              <td data-i18n="lecture02.ho3.table.ex1.why">Spider-Man and Chiikawa disappear</td>
+              <td data-i18n="lecture02.ho2.table.ex1.result">(missing)</td>
+              <td data-i18n="lecture02.ho2.table.ex1.type">Missing words</td>
+              <td data-i18n="lecture02.ho2.table.ex1.why">Spider-Man and Chiikawa disappear</td>
             </tr>
             <tr>
               <td><code>longer than 15 minutes</code></td>
               <td><code>longer than 50 minutes</code></td>
-              <td data-i18n="lecture02.ho3.table.ex2.type">Number</td>
-              <td data-i18n="lecture02.ho3.table.ex2.why">The time limit changes</td>
+              <td data-i18n="lecture02.ho2.table.ex2.type">Number</td>
+              <td data-i18n="lecture02.ho2.table.ex2.why">The time limit changes</td>
             </tr>
             <tr>
               <td><code>Mint, can you send</code></td>
               <td><code>meet, can you send</code></td>
-              <td data-i18n="lecture02.ho3.table.ex3.type">Proper noun</td>
-              <td data-i18n="lecture02.ho3.table.ex3.why">The task owner is lost</td>
+              <td data-i18n="lecture02.ho2.table.ex3.type">Proper noun</td>
+              <td data-i18n="lecture02.ho2.table.ex3.why">The task owner is lost</td>
             </tr>
             <tr>
               <td><code>Interesting. Can we use it as an example?</code></td>
-              <td data-i18n="lecture02.ho3.table.ex4.result">(missing)</td>
-              <td data-i18n="lecture02.ho3.table.ex4.type">Missing words</td>
-              <td data-i18n="lecture02.ho3.table.ex4.why">A whole question is lost</td>
+              <td data-i18n="lecture02.ho2.table.ex4.result">(missing)</td>
+              <td data-i18n="lecture02.ho2.table.ex4.type">Missing words</td>
+              <td data-i18n="lecture02.ho2.table.ex4.why">A whole question is lost</td>
             </tr>
             <tr>
               <td><code>15</code></td>
               <td><code>fifteen</code></td>
-              <td data-i18n="lecture02.ho3.table.ex5.type">Format only</td>
-              <td data-i18n="lecture02.ho3.table.ex5.why">Numbers written as words do not count</td>
+              <td data-i18n="lecture02.ho2.table.ex5.type">Format only</td>
+              <td data-i18n="lecture02.ho2.table.ex5.why">Numbers written as words do not count</td>
             </tr>
           </tbody>
         </table>
         <div class="worksheet">
           <label>
-            <span data-i18n="lecture02.ho3.ws.mis1">Misrecognition 1</span>
-            <textarea data-worksheet="ho3-mis1" rows="2"></textarea>
+            <span data-i18n="lecture02.ho2.ws.mis1">Misrecognition 1</span>
+            <textarea data-worksheet="ho2-mis1" rows="2"></textarea>
           </label>
           <label>
-            <span data-i18n="lecture02.ho3.ws.mis2">Misrecognition 2</span>
-            <textarea data-worksheet="ho3-mis2" rows="2"></textarea>
+            <span data-i18n="lecture02.ho2.ws.mis2">Misrecognition 2</span>
+            <textarea data-worksheet="ho2-mis2" rows="2"></textarea>
           </label>
           <label>
-            <span data-i18n="lecture02.ho3.ws.mis3">Misrecognition 3</span>
-            <textarea data-worksheet="ho3-mis3" rows="2"></textarea>
+            <span data-i18n="lecture02.ho2.ws.mis3">Misrecognition 3</span>
+            <textarea data-worksheet="ho2-mis3" rows="2"></textarea>
           </label>
         </div>
       </li>
       <li>
-        <strong data-i18n="lecture02.ho3.s4.title">STEP 4: Summarize both texts</strong>
-        <p data-i18n="lecture02.ho3.s4.desc">Create summarize.py, then summarize the raw transcription and the correct text.</p>
+        <strong data-i18n="lecture02.ho2.s4.title">STEP 4: Summarize both texts</strong>
+        <p data-i18n="lecture02.ho2.s4.desc">Create summarize.py, then summarize the raw transcription and the correct text.</p>
         <div class="code-block"><button class="copy-btn" data-i18n="common.copy">Copy</button><pre><code class="language-bash">cd ~/02_AI_ASR
 cat > summarize.py << 'EOF'
 import os, sys, json, urllib.request
@@ -631,32 +505,32 @@ print(d['choices'][0]['message']['content'])
 EOF
 python3 summarize.py sample_meeting_en_raw.txt > summary_before.txt
 python3 summarize.py sample_meeting_en_correct.txt > summary_after.txt</code></pre></div>
-        <p data-i18n="lecture02.ho3.s4.note">Copy the full commands from the support website. Do not type them by hand. The script reads a text file and sends it to the chat API — the same chat completions API as Module 1.</p>
+        <p data-i18n="lecture02.ho2.s4.note">Copy the full commands from the support website. Do not type them by hand. The script reads a text file and sends it to the chat API — the same chat completions API as Module 1.</p>
       </li>
       <li>
-        <strong data-i18n="lecture02.ho3.s5.title">STEP 5: Compare the two summaries</strong>
-        <p data-i18n="lecture02.ho3.s5.desc">Show both summaries on your screen, then answer the three questions for each one.</p>
+        <strong data-i18n="lecture02.ho2.s5.title">STEP 5: Compare the two summaries</strong>
+        <p data-i18n="lecture02.ho2.s5.desc">Show both summaries on your screen, then answer the three questions for each one.</p>
         <div class="code-block"><button class="copy-btn" data-i18n="common.copy">Copy</button><pre><code class="language-bash">echo "===== BEFORE ====="
 cat summary_before.txt
 echo "===== AFTER ====="
 cat summary_after.txt</code></pre></div>
         <div class="callout">
-          <h4 data-i18n="lecture02.ho3.s5.questions.title">Three questions</h4>
+          <h4 data-i18n="lecture02.ho2.s5.questions.title">Three questions</h4>
           <ol>
-            <li data-i18n="lecture02.ho3.s5.questions.l1">Which movies are mentioned in the summary?</li>
-            <li data-i18n="lecture02.ho3.s5.questions.l2">How long can the presentation be?</li>
-            <li data-i18n="lecture02.ho3.s5.questions.l3">Who will send the slides, and when?</li>
+            <li data-i18n="lecture02.ho2.s5.questions.l1">Which movies are mentioned in the summary?</li>
+            <li data-i18n="lecture02.ho2.s5.questions.l2">How long can the presentation be?</li>
+            <li data-i18n="lecture02.ho2.s5.questions.l3">Who will send the slides, and when?</li>
           </ol>
         </div>
       </li>
     </ol>
 
     <div class="callout">
-      <h4 data-i18n="lecture02.ho3.optional.title">Optional</h4>
+      <h4 data-i18n="lecture02.ho2.optional.title">Optional</h4>
       <p><span class="badge" data-i18n="lecture02.optional.badge">OPTIONAL | Extra Challenge</span> Not covered in class. Try it if you finish early.</p>
-      <p data-i18n="lecture02.ho3.optional.minutes">Output as meeting minutes. Specify the format: Decisions / Action items / Due dates. Notice that without speaker information the "person responsible" field may be blank, unknown, or guessed.</p>
-      <p data-i18n="lecture02.ho3.optional.long">Handle audio over 30 minutes by splitting it into 29-second chunks. Download the scripts with curl, set up a Python virtual environment, install requests and pydub, and use splitmp3.py. A combined splitmp3+summary.py script can produce transcript_full.txt and transcript_summary.md at once.</p>
-      <p class="note" data-i18n="lecture02.ho3.optional.env_note">Note: Some of these commands may already be set up in your environment. Use this as a reference, and run only the steps that are not yet done.</p>
+      <p data-i18n="lecture02.ho2.optional.minutes">Output as meeting minutes. Specify the format: Decisions / Action items / Due dates. Notice that without speaker information the "person responsible" field may be blank, unknown, or guessed.</p>
+      <p data-i18n="lecture02.ho2.optional.long">Handle audio over 30 minutes by splitting it into 29-second chunks. Download the scripts with curl, set up a Python virtual environment, install requests and pydub, and use splitmp3.py. A combined splitmp3+summary.py script can produce transcript_full.txt and transcript_summary.md at once.</p>
+      <p class="note" data-i18n="lecture02.ho2.optional.env_note">Note: Some of these commands may already be set up in your environment. Use this as a reference, and run only the steps that are not yet done.</p>
       <div class="code-block"><button class="copy-btn" data-i18n="common.copy">Copy</button><pre><code class="language-bash">cd ~/02_AI_ASR
 curl -O https://vtmacs.github.io/ameicc2026/assets/downloads/splitmp3.py
 curl -O https://vtmacs.github.io/ameicc2026/assets/downloads/splitmp3+summary.py
@@ -669,16 +543,152 @@ pip install requests pydub</code></pre></div>
       <div class="code-block"><button class="copy-btn" data-i18n="common.copy">Copy</button><pre><code class="language-bash">deactivate</code></pre></div>
     </div>
 
-    <h3 data-i18n="lecture02.ho3.check.title">Progress Check</h3>
+    <h3 data-i18n="lecture02.ho2.check.title">Progress Check</h3>
     <ul>
-      <li data-i18n="lecture02.ho3.check.l1">Downloaded and transcribed the meeting audio</li>
-      <li data-i18n="lecture02.ho3.check.l2">Saved the correct text</li>
-      <li data-i18n="lecture02.ho3.check.l3">Compared the two texts with compare.py</li>
-      <li data-i18n="lecture02.ho3.check.l4">Compared the two summaries</li>
+      <li data-i18n="lecture02.ho2.check.l1">Downloaded and transcribed the meeting audio</li>
+      <li data-i18n="lecture02.ho2.check.l2">Saved the correct text</li>
+      <li data-i18n="lecture02.ho2.check.l3">Compared the two texts with compare.py</li>
+      <li data-i18n="lecture02.ho2.check.l4">Compared the two summaries</li>
     </ul>
-    <!-- HO3-END -->
+    <!-- HO2-END -->
   </div>
 </section>
+
+<section class="section section-alt" id="ho3">
+  <div class="container">
+    <h2 data-i18n="lecture02.ho3.title">Hands-On 3 (Optional): Compare English and Thai Accuracy</h2>
+    <p data-i18n="lecture02.ho3.goal">Compare the English transcription from Hands-On 1 with the Thai transcription, count errors against the script, and record the differences. You can also record your own voice or use audio you like.</p>
+
+    <h3 data-i18n="lecture02.ho3.optional_items.title">Optional</h3>
+    <ul>
+      <li data-i18n="lecture02.ho3.optional_items.l1">Transcribe the Thai sample audio and compare it with English</li>
+      <li data-i18n="lecture02.ho3.optional_items.l2">Count the mistakes against the script and record the differences on a worksheet</li>
+      <li data-i18n="lecture02.ho3.optional_items.l3">Record your own voice and try the same thing</li>
+      <li data-i18n="lecture02.ho3.optional_items.l4">Record with two or three people to see whether you can tell who said what</li>
+      <li data-i18n="lecture02.ho3.optional_items.l5">Try transcribing audio you like</li>
+    </ul>
+
+    <div class="warning-box">
+      <h4 data-i18n="lecture02.ho3.thai_note.title">Note on Thai transcription</h4>
+      <p data-i18n="lecture02.ho3.thai_note.desc">Note: This model may not transcribe Thai accurately, so we do not cover it in class. If you try it, please check the results carefully.</p>
+    </div>
+
+    <h3 data-i18n="lecture02.ho3.steps.title">Steps</h3>
+    <ol class="steps">
+      <li>
+        <strong data-i18n="lecture02.ho3.s1.title">STEP 1: Use the English transcription from Hands-On 1 STEP 3</strong>
+        <p data-i18n="lecture02.ho3.s1.desc">You already transcribed the English sample audio in Hands-On 1 STEP 3. Use that result for the comparison.</p>
+      </li>
+      <li>
+        <strong data-i18n="lecture02.ho3.s2.title">STEP 2: Transcribe Thai audio</strong>
+        <p data-i18n="lecture02.ho3.s2.desc">Download sample_short_th.wav and run the API with language=th.</p>
+        <p><a class="btn" href="assets/downloads/sample_short_th.wav" download data-i18n="lecture02.ho3.s2.download">Download sample_short_th.wav</a></p>
+        <div class="code-block"><button class="copy-btn" data-i18n="common.copy">Copy</button><pre><code class="language-bash">curl -O https://vtmacs.github.io/ameicc2026/assets/downloads/sample_short_th.wav</code></pre></div>
+        <div class="code-block"><button class="copy-btn" data-i18n="common.copy">Copy</button><pre><code class="language-bash">curl --request POST \
+  --url https://api.ai.sakura.ad.jp/v1/audio/transcriptions \
+  --header "Authorization: Bearer ${AI_ENGINE_TOKEN}" \
+  --header 'Content-Type: multipart/form-data' \
+  --form 'file=@sample_short_th.wav' \
+  --form 'model=whisper-large-v3-turbo' \
+  --form 'language=th'</code></pre></div>
+      </li>
+      <li>
+        <strong data-i18n="lecture02.ho3.s3.title">STEP 3: Count the transcription errors</strong>
+        <p data-i18n="lecture02.ho3.s3.desc">The English and Thai recordings contain the same content. Use the following text as the reference.</p>
+        <div class="callout">
+          <h4 data-i18n="lecture02.ho3.s3.script.title">Original script (English)</h4>
+          <p><code>Japan holds nearly 7,000 islands (the biggest being Honshu), making Japan the 7th largest island in the world!</code></p>
+          <h4 data-i18n="lecture02.ho3.s3.script.thai">Original script (Thai)</h4>
+          <p><code>ญี่ปุ่นมีเกาะเกือบ 7,000 เกาะ (ฮอนชูคือเกาะที่ใหญ่ที่สุด) ส่งผลให้ญี่ปุ่นเป็นเกาะที่ใหญ่ที่สุดอันดับ 7 ของโลก!</code></p>
+          <h4 data-i18n="lecture02.ho3.s3.verification.title">Verification Points</h4>
+          <ul>
+            <li data-i18n="lecture02.ho3.s3.verification.l1">Numbers (7,000, 7)</li>
+            <li data-i18n="lecture02.ho3.s3.verification.l2">Proper Nouns (Honshu / ฮอนชู)</li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <strong data-i18n="lecture02.ho3.s4.title">STEP 4: Record on the worksheet</strong>
+        <p data-i18n="lecture02.ho3.s4.desc">Copy the two transcription results and your error counts into the fields below.</p>
+        <div class="worksheet">
+          <label>
+            <span data-i18n="lecture02.ho3.ws.en">English transcription result</span>
+            <textarea data-worksheet="ho3-en" rows="3"></textarea>
+          </label>
+          <label>
+            <span data-i18n="lecture02.ho3.ws.th">Thai transcription result (write in English letters if you cannot type Thai)</span>
+            <textarea data-worksheet="ho3-th" rows="3"></textarea>
+          </label>
+          <label>
+            <span data-i18n="lecture02.ho3.ws.en_errors">English errors</span>
+            <textarea data-worksheet="ho3-en-errors" rows="2"></textarea>
+          </label>
+          <label>
+            <span data-i18n="lecture02.ho3.ws.th_errors">Thai errors (write in English)</span>
+            <textarea data-worksheet="ho3-th-errors" rows="2"></textarea>
+          </label>
+          <label>
+            <span data-i18n="lecture02.ho3.ws.reflection">Which language was more accurate? Why?</span>
+            <textarea data-worksheet="ho3-reflection" rows="2"></textarea>
+          </label>
+        </div>
+      </li>
+    </ol>
+
+    <div class="callout">
+      <h4 data-i18n="lecture02.ho3.ownvoice.title">Optional: Record your own voice</h4>
+      <p><span class="badge" data-i18n="lecture02.optional.badge">OPTIONAL | Extra Challenge</span> Not covered in class. Try it if you finish early.</p>
+      <p data-i18n="lecture02.ho3.ownvoice.desc">Use the recording app on your smartphone to capture your own voice.</p>
+      <p data-i18n="lecture02.ho3.ownvoice.url">Recording app URL: <a href="https://ai-handson.f5.si/" target="_blank" rel="noopener">https://ai-handson.f5.si/</a></p>
+      <p data-i18n="lecture02.ho3.ownvoice.auth">Basic authentication ID: <code>ai-engine</code> / Password: <code>handson-sakura-ai-2026!</code></p>
+      <ol>
+        <li data-i18n="lecture02.ho3.ownvoice.l1">Open the recording app page on your phone</li>
+        <li data-i18n="lecture02.ho3.ownvoice.l2">Enter the Basic authentication ID <code>ai-engine</code> and password <code>handson-sakura-ai-2026!</code></li>
+        <li data-i18n="lecture02.ho3.ownvoice.l3">Allow microphone access</li>
+        <li data-i18n="lecture02.ho3.ownvoice.l4">Record 1-2 minutes</li>
+        <li data-i18n="lecture02.ho3.ownvoice.l5">Upload the audio</li>
+        <li data-i18n="lecture02.ho3.ownvoice.l6">Copy the shortcode that is 6 characters</li>
+      </ol>
+
+      <div class="prompt-box">
+        <div class="edit-box">
+          <label for="voice-code-ho3" data-i18n="lecture02.ho3.ownvoice.code_label">Upload URL ending (6 characters):</label>
+          <input type="text" id="voice-code-ho3" class="edit-input" data-target="voice-code-ho3" value="xxxxxx" maxlength="6">
+        </div>
+      </div>
+
+      <p data-i18n="lecture02.ho3.ownvoice.download">Download the recording with curl:</p>
+      <div class="code-block"><button class="copy-btn" data-i18n="common.copy">Copy</button><pre><code class="language-bash">curl -L -o my_voice_en.mp3 https://ai-handson.f5.si/s/<span class="editable-content" data-target="voice-code-ho3">xxxxxx</span>
+ls -l</code></pre></div>
+      <p data-i18n="lecture02.ho3.ownvoice.transcribe">Then transcribe it with the same API command, using file=@my_voice_en.mp3.</p>
+      <p data-i18n="lecture02.ho3.ownvoice.people">Try recording with 2-3 people and notice that all speech is returned as one text with no speaker labels. You can also change conditions such as distance, location, or language mix.</p>
+    </div>
+
+    <h3 data-i18n="lecture02.ho3.check.title">Progress Check</h3>
+    <ul>
+      <li data-i18n="lecture02.ho3.check.l1">Used the English transcription result from Hands-On 1</li>
+      <li data-i18n="lecture02.ho3.check.l2">Transcribed the Thai sample audio</li>
+      <li data-i18n="lecture02.ho3.check.l3">Counted errors against the script</li>
+      <li data-i18n="lecture02.ho3.check.l4">Filled in the worksheet</li>
+    </ul>
+  </div>
+
+  <section class="section" id="language-accuracy-ho3">
+    <div class="container">
+      <h2 data-i18n="lecture02.ho3.lang.title">Why does accuracy vary depending on the language?</h2>
+      <p data-i18n="lecture02.ho3.lang.desc">In general, the ease of recognition varies by language. The main reasons are as follows:</p>
+      <ul>
+        <li data-i18n="lecture02.ho3.lang.l1"><strong>Volume of training data:</strong> English has overwhelmingly large amounts of data; more training data tends to improve accuracy.</li>
+        <li data-i18n="lecture02.ho3.lang.l2"><strong>Word Boundaries:</strong> Thai does not insert spaces between words, making it harder to determine boundaries.</li>
+        <li data-i18n="lecture02.ho3.lang.l3"><strong>Proper Nouns and Place Names:</strong> Local names are especially easy to mishear because they rarely appear in the training data.</li>
+        <li data-i18n="lecture02.ho3.lang.l4"><strong>Sound characteristics:</strong> Differences in tone and vowels make similar sounds difficult to distinguish.</li>
+      </ul>
+      <h3 data-i18n="lecture02.ho3.lang.practical.title">What matters in practice</h3>
+      <p data-i18n="lecture02.ho3.lang.practical.desc">When people talk about "high AI accuracy," they often refer to the language the model excels at. Be sure to check the accuracy using the language you actually plan to use.</p>
+    </div>
+  </section>
+</section>
+
 <section class="section" id="review">
   <div class="container">
     <h2 data-i18n="lecture02.review.title">Review</h2>
