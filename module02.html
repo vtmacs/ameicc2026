@@ -537,7 +537,7 @@ curl -O https://vtmacs.github.io/ameicc2026/assets/downloads/splitmp3+summary.py
 python3 -m venv sakura02_audio_venv
 source sakura02_audio_venv/bin/activate
 pip install --upgrade pip
-pip install requests pydub</code></pre></div>
+pip install requests pydub "audioop-lts; python_version>='3.13'"</code></pre></div>
       <div class="code-block"><button class="copy-btn" data-i18n="common.copy">Copy</button><pre><code class="language-bash">python3 splitmp3.py --input sample_long_en.wav --language en</code></pre></div>
       <div class="code-block"><button class="copy-btn" data-i18n="common.copy">Copy</button><pre><code class="language-bash">python3 splitmp3+summary.py --input sample_long_en.wav --language en</code></pre></div>
       <div class="code-block"><button class="copy-btn" data-i18n="common.copy">Copy</button><pre><code class="language-bash">deactivate</code></pre></div>
